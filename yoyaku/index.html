@@ -82,11 +82,15 @@ img{max-width:100%;display:block}
 .c .an{font-size:10px;color:var(--sub)}
 .c img.e{position:absolute;left:6px;top:6px;width:24px}
 /* 下に固定のボタン */
-.cta{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#140e0aee 30%)}
-.cta a{display:flex;align-items:center;justify-content:center;gap:10px;max-width:480px;margin:0 auto;height:60px;border-radius:30px;text-decoration:none;color:#fff7e6;font-weight:900;font-size:18px;background:linear-gradient(#2c7a66,#1f5a4c);border:2px solid var(--gold);box-shadow:0 4px 0 #0d2a23,0 0 18px #2c7a6688}
-.cta a small{display:block;font-size:11px;font-weight:700;opacity:.85;line-height:1}
-.cta a.off{background:linear-gradient(#5a4a3a,#3a2e24);box-shadow:0 4px 0 #1a130e;pointer-events:none}
-.cta svg{width:26px;height:26px;fill:#fff}
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#140e0af2 35%)}
+.cta .in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:480px;margin:0 auto;padding:8px 10px 8px 18px;border-radius:16px;background:#2a2018f2;border:1.5px solid var(--line);box-shadow:0 4px 14px #000a}
+.cta .t{font-weight:900;font-size:15px;line-height:1.3;color:var(--gold2)}
+.cta .t small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+.badge-link{display:inline-block;line-height:0}
+.badge-link img{height:48px;width:auto}
+.badge-link.off{pointer-events:none;opacity:.45}
+.hero .store{margin-top:14px;display:flex;justify-content:center}
+.hero .store img{height:54px}
 /* フォロー・フッター */
 .xbtn{display:block;width:fit-content;margin:6px auto 0;padding:10px 26px;border-radius:24px;background:#000;border:1.5px solid #555;color:#fff;text-decoration:none;font-weight:800;font-size:15px}
 footer{margin-top:50px;padding:24px 16px;text-align:center;font-size:12px;color:#9c8a6c;border-top:1px solid #3a2d20}
@@ -107,6 +111,7 @@ footer .lg{width:120px;margin:14px auto 6px;opacity:.8}
       <span class="badge">予約受付中</span>
       <h1 class="catch">予約で<em>最大20連</em>分<br>＋虹装備<em>5</em>つ！<small>予約数に応じて、全員にプレゼント</small></h1>
       <p class="date">2026.12.25 配信</p>
+      <div class="store"><a class="badge-link off" id="heroBadgeLink" href="#" target="_blank" rel="noopener"><img id="heroBadge" src="assets/badge_preorder_jp.svg" alt="App Storeで予約注文"></a></div>
     </div>
   </section>
 
@@ -160,15 +165,17 @@ footer .lg{width:120px;margin:14px auto 6px;opacity:.8}
 </div>
 
 <!-- 下に固定の予約ボタン -->
-<div class="cta"><a id="cta" class="off" href="#" target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.6-4.1zM13.9 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
-  <span id="ctaTx">App Storeで予約注文<small>まもなく受付開始</small></span></a></div>
+<div class="cta"><div class="in">
+  <div class="t">2026.12.25 配信<small id="ctaSub">基本無料（アプリ内課金あり）</small></div>
+  <a class="badge-link off" id="cta" href="#" target="_blank" rel="noopener"><img id="ctaBadge" src="assets/badge_preorder_jp.svg" alt="App Storeで予約注文"></a>
+</div></div>
 
 <script>
 /* ===================== 更新するのはここだけ ===================== */
 const CONFIG={
   count:0,              // 現在の予約数（App Store Connect の分析を見て書き換える）
-  appStore:'https://apps.apple.com/jp/app/id6837916121',          // App Store の予約ページのURL（審査が通ったら入れる）
+  appStore:'https://apps.apple.com/jp/app/id6837916121', // App Store のURL
+  released:false,       // 配信日（12/25）に true にすると、バッジが「App Storeからダウンロード」に変わる
   xUrl:'https://x.com/kemodan_',              // 公式XのURL（例：https://x.com/xxxx）
   pv:'',                // PV動画のファイル名（例：assets/pv.mp4）。空なら「近日公開」
   revealLast:true       // false にすると、最後の段を「？？？」で隠す
@@ -192,8 +199,9 @@ document.getElementById('nowCount').textContent=fmt(CONFIG.count);
 const nx=TIERS.find(t=>CONFIG.count<t.n);
 document.getElementById('nextMsg').textContent=nx?`次の報酬まで あと ${fmt(nx.n-CONFIG.count)} 人`:'すべての報酬を達成しました！ありがとうございます！';
 // 予約ボタン
-const cta=document.getElementById('cta');
-if(CONFIG.appStore){cta.href=CONFIG.appStore;cta.classList.remove('off');document.getElementById('ctaTx').innerHTML='App Storeで予約注文<small>12月25日 配信</small>';}
+const badgeSrc=CONFIG.released?'assets/badge_download_jp.svg':'assets/badge_preorder_jp.svg',badgeAlt=CONFIG.released?'App Storeからダウンロード':'App Storeで予約注文';
+[['cta','ctaBadge'],['heroBadgeLink','heroBadge']].forEach(([a,b])=>{const el=document.getElementById(a),im=document.getElementById(b);im.src=badgeSrc;im.alt=badgeAlt;if(CONFIG.appStore){el.href=CONFIG.appStore;el.classList.remove('off');}});
+if(CONFIG.released)document.getElementById('ctaSub').textContent='配信中！基本無料（アプリ内課金あり）';
 // 公式X
 const xl=document.getElementById('xlink');if(CONFIG.xUrl)xl.href=CONFIG.xUrl;else xl.style.display='none';
 // PV
