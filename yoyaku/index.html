@@ -36,7 +36,7 @@ img{max-width:100%;display:block}
 .lead{text-align:center;font-size:14px;color:var(--sub);margin-bottom:18px}
 .lead b{color:var(--gold2)}
 /* 予約数の達成報酬 */
-.count{text-align:center;margin:0 auto 18px;padding:10px;border-radius:14px;background:var(--panel2);border:1.5px solid var(--line);font-size:14px;color:var(--sub)}
+.count{display:none;text-align:center;margin:0 auto 18px;padding:10px;border-radius:14px;background:var(--panel2);border:1.5px solid var(--line);font-size:14px;color:var(--sub)}
 .count b{font-size:26px;color:var(--gold2);margin:0 4px}
 .tiers{position:relative;padding-left:22px}
 .tiers::before{content:'';position:absolute;left:8px;top:10px;bottom:10px;width:3px;background:linear-gradient(var(--gold),#5a4429);border-radius:2px}
@@ -167,8 +167,8 @@ footer .lg{width:120px;margin:14px auto 6px;opacity:.8}
 /* ===================== 更新するのはここだけ ===================== */
 const CONFIG={
   count:0,              // 現在の予約数（App Store Connect の分析を見て書き換える）
-  appStore:'',          // App Store の予約ページのURL（審査が通ったら入れる）
-  xUrl:'',              // 公式XのURL（例：https://x.com/xxxx）
+  appStore:'https://apps.apple.com/jp/app/id6837916121',          // App Store の予約ページのURL（審査が通ったら入れる）
+  xUrl:'https://x.com/kemodan_',              // 公式XのURL（例：https://x.com/xxxx）
   pv:'',                // PV動画のファイル名（例：assets/pv.mp4）。空なら「近日公開」
   revealLast:true       // false にすると、最後の段を「？？？」で隠す
 };
